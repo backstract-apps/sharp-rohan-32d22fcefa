@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sharp-rohan-32d22fcefa-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: sharp-rohan-32d22fcefa
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

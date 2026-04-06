@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sharp-rohan-32d22fcefa-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-99d96a-coll-5b83bb26fa344ee29bcaba721f2db806/ # e.g. /infallible-naveen-... sharp-rohan-32d22fcefa/
+  scaleTargetRef:
+    name: sharp-rohan-32d22fcefa-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sharp-rohan-32d22fcefa-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
